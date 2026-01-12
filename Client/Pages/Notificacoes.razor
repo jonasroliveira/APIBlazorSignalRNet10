@@ -1,0 +1,34 @@
+@page "/notificacoes"
+
+<PageTitle>Notificações</PageTitle>
+
+<div class="px-5">
+    <h1>Mensagens</h1>
+
+    @if (dados == null)
+    {
+        <p>Carregando...</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mensagem</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in dados)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Mensagem</td>
+                        <td>@item.Hora</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
